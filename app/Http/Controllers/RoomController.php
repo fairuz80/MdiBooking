@@ -119,31 +119,27 @@ class RoomController extends Controller
     {
         $user = Auth::user();
         $rooms = Room::all();
-        $start_date = $request->input('start_date');
-        $end_date = $request->input('end_date');
-        $lokasi = $request->input('lokasiBilik');
+        
+        // Set fallback dates if form isn't submitted yet
+        $start_date = $request->input('start_date', now()->startOfMonth()->toDateString());
+        $end_date = $request->input('end_date', now()->endOfMonth()->toDateString());
 
-        $selectedRoom = Room::where('bilik', $lokasi)->first(); // bilik query dlm room
-    
         $tasksQuery = Ebooking::query()
             ->whereBetween('tarikhMula', [$start_date, $end_date])
-            ->where('lokasi', $lokasi)
             ->orderBy('tarikhMula', 'asc');
-    
+
         if ($user->hasRole('user')) {
             $tasksQuery->where('user_id', $user->id);
         }
-    
+
         $tasks = $tasksQuery->get();
-    
-        // Prepare data for the chart
-        $chartData = $tasks->groupBy(function($date) {
-            return \Carbon\Carbon::parse($date->tarikhMula)->format('Y-m');
-        })->map(function($row) {
+
+        // Group by room location ('lokasi') instead of date, and count bookings
+        $chartData = $tasks->groupBy('lokasi')->map(function ($row) {
             return $row->count();
         });
-    
-        return view('/Room/statistik', compact('user', 'tasks', 'rooms', 'chartData', 'selectedRoom'));
+
+        return view('/Room/statistik', compact('user', 'tasks', 'rooms', 'chartData', 'start_date', 'end_date'));
     }
 
     public function destroyRoom($id)
