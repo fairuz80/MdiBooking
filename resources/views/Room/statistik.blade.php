@@ -30,42 +30,64 @@
         @else
             <canvas id="bookingChart" width="300" height="120"></canvas>
 
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    const ctx = document.getElementById('bookingChart').getContext('2d');
-                    
-                    // Generate colors dynamically depending on the number of rooms
-                    const roomCount = {!! json_encode($chartData->count()) !!};
-                    const backgroundColors = Array(roomCount).fill('rgba(54, 162, 235, 0.5)');
-                    const borderColors = Array(roomCount).fill('rgba(54, 162, 235, 1)');
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
 
-                    const bookingChart = new Chart(ctx, {
-                        type: 'bar',
-                        data: {
-                            labels: {!! json_encode($chartData->keys()) !!}, // Room Names
-                            datasets: [{
-                                label: 'Bilangan Tempahan',
-                                data: {!! json_encode($chartData->values()) !!}, // Totals per room
-                                backgroundColor: backgroundColors,
-                                borderColor: borderColors,
-                                borderWidth: 1
-                            }]
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const ctx = document.getElementById('bookingChart').getContext('2d');
+                
+                const roomCount = {!! json_encode($chartData->count()) !!};
+                const backgroundColors = Array(roomCount).fill('rgba(54, 162, 235, 0.5)');
+                const borderColors = Array(roomCount).fill('rgba(54, 162, 235, 1)');
+
+                const bookingChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: {!! json_encode($chartData->keys()) !!},
+                        datasets: [{
+                            label: 'Bilangan Tempahan',
+                            data: {!! json_encode($chartData->values()) !!},
+                            backgroundColor: backgroundColors,
+                            borderColor: borderColors,
+                            borderWidth: 1
+                        }]
+                    },
+                    // Register the datalabels plugin
+                    plugins: [ChartDataLabels],
+                    options: {
+                        responsive: true,
+                        layout: {
+                            padding: {
+                                top: 25 // Adds extra space at the top so labels don't clip outside the chart
+                            }
                         },
-                        options: {
-                            responsive: true,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    ticks: {
-                                        stepSize: 1 // Ensures integers only on y-axis
-                                    }
+                        plugins: {
+                            datalabels: {
+                                anchor: 'end',      // Anchor the label to the top end of the bar
+                                align: 'top',       // Position it above the anchor point
+                                font: {
+                                    weight: 'bold',
+                                    size: 13
+                                },
+                                color: '#333333',   // Color of the total text
+                                formatter: function(value) {
+                                    return value;    // Shows the exact count value
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
                                 }
                             }
                         }
-                    });
+                    }
                 });
-            </script>
+            });
+        </script>
         @endif
     </div>
 </x-app-layout>
