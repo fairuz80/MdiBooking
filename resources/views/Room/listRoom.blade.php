@@ -141,41 +141,31 @@
     </div>
     </div>
 
-    <!-- Carian Tarikh -->
-    <div class="modal fade" id="carianTarikhModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+<!-- Carian statistik -->
+<div class="modal fade" id="carianTarikhModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">Statistik</h5>
+                <h5 class="modal-title" id="exampleModalLongTitle">Carian Tarikh Statistik</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
+                    <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
                 <form class="d-flex float-center mb-3" type="get" action="{{ route('statistik.Room') }}">
-                <table style="width: 100%; border-collapse: collapse;" border="0">
-                    <tbody>
-                        <tr>
-                            <td style="width: 50%;">&nbsp;<input type="date" name="start_date" value="" class="form-control" title="Tarikh Mula" style="height:31px" required></td>
-                            <td style="width: 50%;">&nbsp;<input type="date" name="end_date" value="" class="form-control" title="Tarikh Akhir" style="height:31px" required></td>
-                        </tr>
-                        <tr>
-                            <td style="width: 50%;" colspan="2">&nbsp;
-                            <select name="lokasiBilik" id="lokasiBilik" class="form-control" required>
-                                @foreach ($rooms as $room)
-                                    <option value="{{ $room->bilik }}">{{ $room->bilik }}</option>
-                                @endforeach
-                            </select>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                </div>
+                    <table style="width: 100%; border-collapse: collapse;" border="0">
+                        <tbody>
+                            <tr>
+                                <td style="width: 50%;">&nbsp;<input type="date" name="start_date" value="{{ request('start_date') }}" class="form-control" title="Tarikh Mula" style="height:31px" required></td>
+                                <td style="width: 50%;">&nbsp;<input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control" title="Tarikh Akhir" style="height:31px" required></td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
             <div class="modal-footer">
                 <button class="btn btn-outline-success btn-sm float-center mb-3" type="submit">Carian</button>
             </div>
             </form>
-            
-            </div>
         </div>
     </div>
+</div>
