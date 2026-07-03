@@ -247,7 +247,7 @@
                         <div class="form-group">
                             <label for="email">E-mel :</label>
                             <input id="email" name="email" required type="email" 
-                                   placeholder="contoh@insolvensi.gov.my" 
+                                   placeholder="contoh@mdi.gov.my" 
                                    autocapitalize="none" 
                                    autocorrect="off" 
                                    autocomplete="email" />
