@@ -403,36 +403,17 @@ class EbookinController extends Controller
 
     public function reportBooking(Request $request, User $user)
     {
-        $user = Auth::user();
-        $start_dateA = $request->input('start_dateA'); // Format: 'YYYY-MM-DD'
-        $end_dateB = $request->input('end_dateB'); // Format: 'YYYY-MM-DD'
-
-        switch ($user) {
-            case $user->hasRole( 'admin') :
-                $tasks = Ebooking::query()
-                ->where(function ($query) use ($start_dateA, $end_dateB) {
-                    // Check if "tarikhMula" falls within the date range
-                    $query->where('tarikhMula', '>=', $start_dateA)
-                          ->where('tarikhMula', '<=', $end_dateB);
-                })->orderBy('tarikhMula', 'desc')->get();
-            break;
-
-            case $user->hasRole( 'user') :
-                $tasks = Ebooking::query()->where('user_id', $user->id)
-                ->where(function ($query) use ($start_dateA, $end_dateB) {
-                    // Check if "tarikhMula" falls within the date range
-                    $query->where('tarikhMula', '>=', $start_dateA)
-                          ->where('tarikhMula', '<=', $end_dateB);
-                })->orderBy('tarikhMula', 'desc')->get();
-            break;
-                        
-            default :
+    $user = Auth::user();
+    $start_dateA = $request->input('start_dateA'); // Format: 'YYYY-MM-DD'
+    $end_dateB = $request->input('end_dateB'); // Format: 'YYYY-MM-DD'
     
-            break;
+    $tasks = Ebooking::query()
+        ->where('tarikhMula', '>=', $start_dateA)
+        ->where('tarikhMula', '<=', $end_dateB)
+        ->orderBy('tarikhMula', 'desc')
+        ->get();
     
-            }
-            
-            return view('/Booking/indexBooking', compact('user', 'tasks'));
+    return view('/Booking/indexBooking', compact('user', 'tasks'));
     }
 
     public function searchIDBooking(Request $request, User $user)
