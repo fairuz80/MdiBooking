@@ -240,27 +240,29 @@
         </div>
     </div>
     
-    <script type="text/javascript">
-        $(document).ready(function() {
-            function TimePeriod() {
-                var now = new Date();
-                @foreach ($ebookings as $ebooking)
-                
-                    var targetDate = new Date("{{ date('d-m-Y', strtotime($ebooking->tarikhMula)) }}");
-                    
-                    if (now <= targetDate) {
-                        $("#sahBKPButton-{{ $ebooking->id }}").show();
-                        $("#editButton-{{ $ebooking->id }}").show();
-                        $("#change1Button-{{ $ebooking->id }}").show();
-                    } else {
-                        $("#sahBKPButton-{{ $ebooking->id }}").hide();
-                        $("#editButton-{{ $ebooking->id }}").hide();
-                        $("#change1Button-{{ $ebooking->id }}").hide();
-                    }
-                @endforeach
-            }
+<script type="text/javascript">
+    $(document).ready(function() {
+        function TimePeriod() {
+            var now = new Date();
+            now.setHours(0, 0, 0, 0); // Strip current time (set to 00:00:00)
 
-            // Call the function when the page loads
-            TimePeriod();
-        });
-    </script>
+            @foreach ($ebookings as $ebooking)
+                // Use Y-m-d format and append T00:00:00 to force local timezone
+                var targetDate = new Date("{{ date('Y-m-d', strtotime($ebooking->tarikhMula)) }}T00:00:00");
+                
+                if (now <= targetDate) {
+                    $("#sahBKPButton-{{ $ebooking->id }}").show();
+                    $("#editButton-{{ $ebooking->id }}").show();
+                    $("#change1Button-{{ $ebooking->id }}").show();
+                } else {
+                    $("#sahBKPButton-{{ $ebooking->id }}").hide();
+                    $("#editButton-{{ $ebooking->id }}").hide();
+                    $("#change1Button-{{ $ebooking->id }}").hide();
+                }
+            @endforeach
+        }
+
+        // Call the function when the page loads
+        TimePeriod();
+    });
+</script>
